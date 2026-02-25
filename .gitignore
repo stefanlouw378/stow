@@ -1,2 +1,2 @@
-vim/.vim/bundle
-!vim/.vim/bundle/Vundle.vim
+vim/dot-vim/bundle
+!vim/dot-vim/bundle/Vundle.vim
