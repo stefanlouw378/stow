@@ -1,0 +1,148 @@
+ssh home
+nv .config/i3/config 
+nv .bashrc 
+nv .bash_plugins/todo/todo.sh 
+cd Documents/notes/
+mark notes
+cd ~
+cd notes
+ls
+nv tech/projectordinary/
+cd tech/projectordinary/
+ls
+mark server
+nv planned-architecture.md 
+ls
+nv commands
+mv commands commands.md
+ls
+nv commands
+nv commands.md
+ls
+nv security/docker-policy.md 
+mv security/docker-policy.md security/podman-policy.md
+nv security/podman-policy.md 
+ls
+nv commands.md 
+cat ~/.ssh/id_ed25519.pub 
+cd ~/stow/
+ls
+nv .gitignore 
+stow -R vim/
+nv .gitignore 
+git rm --help
+git rm ssh/dot-ssh/id_ed25519 ssh/dot-ssh/id_ed25519.pub 
+git rm ssh/.ssh/id_ed25519 ssh/.ssh/id_ed25519.pub 
+git status
+git add .
+git commit -m "Stuff"
+git push
+nv .git/config 
+git push
+cd ~/.ssh/
+ls -l
+chmod 600 id_ed25519
+nv ~/.config/nvim/init.vim 
+cd ~/stow/
+git pull
+git status
+git restore bash/dot-bash_history 
+git pull
+nv .gitignore 
+git rm bash/dot-bash_history 
+git status
+git add .
+ls bash/
+git commit -m "STUFF"
+git push
+cd ~
+nv .vimrc 
+cd Music/Rise\ Against/
+cd ../
+music-shuffle Billy\ Talent/
+music-shuffle Age\ Of\ Mythology/
+nv Documents/Torrents
+cd Documents/Torrents
+ls
+cd Avatar.The.Last.Airbender.S01.COMPLETE.720p.NF.WEBRip.x264-GalaxyTV\[TGx\]/
+cd ..
+ls
+nxedit 
+nb
+music-shuffle Music/A\ Mythology\ of\ Circles/
+qalc
+top -bn 1 | grep mpv
+kill -SIGKILL 7604
+cal
+cd Documents/Work/Alan\ Internship/
+ls
+mkdir move-validation-list
+rmdir move-validation-list/
+nv move-validation-list.md
+nv move-observation-log.md
+mpv Music/Rise\ Against/Revolutions\ per\ Minute/Black\ Masks\ \&\ Gasoline.mp3 
+cd Music/Rise\ Against/
+music-shuffle Revolutions\ per\ Minute/ The\ Sufferer\ \&\ The\ Witness/
+ssh ffasftp@139.84.226.139
+nv Documents/notes/
+cd Documents/notes/
+la
+ls
+la
+cd tech/
+ls
+cd security/
+ls
+nv permissions.md
+ssh gate 
+nv .ssh/config 
+ssh gate 
+ssh gate
+ls
+ls Documents/code/
+rm Documents/id_ed25519*
+ls Documents/
+ls Documents/code/
+ls .config/
+ls .config/wireguard
+nv .config/wireguard/wireguard.conf 
+ip link
+ip link help
+mv .config/wireguard Documents/
+ls Documents/
+ls -l Documents/
+mv Documents/wireguard .config/
+man usermod
+dig +trace aowjdoiwad.lemmy.ml
+cd Documents/Work/Alan\ Internship/
+ls
+zathura 4.\ Daily\ Task\ Matrix.pdf &
+ls
+zathura 2.\ WIL\ Intern\ Logbook.pdf &
+nv move-
+nv move-observation-log.md 
+nv pre-move-audit.md 
+nv notes.md 
+mv notes.md migration-plan-notes.md
+ls
+mv move-notes.md migration-notes.md
+mv move-validation-list.md migration-validation-list.md 
+mv move-observation-log.md migration-observation-log.md 
+s
+ls
+mv pre-move-audit.md pre-migration-audit.md
+ls
+nv details.md 
+rm details.md 
+ls
+nv migration-
+nv migration-notes.md 
+nv migration-plan-notes.md 
+nv migration-issue-log.md
+ls
+man podman
+nix-shell -p dig
+qalc
+ssh hoe
+ssh home
+ssh gate

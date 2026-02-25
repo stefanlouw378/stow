@@ -1,0 +1,14 @@
+! Use xev to find keycodes
+
+! Set right shift to backspace
+clear shift
+keycode 0x3e = BackSpace
+
+! Set right alt to compose key
+clear mod1
+keycode 0x6c = Multi_key
+
+
+! Set caps lock to escape
+clear Lock
+keycode 0x42 = Escape

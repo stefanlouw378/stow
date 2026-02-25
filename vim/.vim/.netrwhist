@@ -1,0 +1,5 @@
+let g:netrw_dirhistmax  =10
+let g:netrw_dirhistcnt =3
+let g:netrw_dirhist_3='/home/stefan/.tmux'
+let g:netrw_dirhist_2='/home/stefan/.vim'
+let g:netrw_dirhist_1='/home/stefan/Documents/Uni/Second Year/Comp Sci/Project/alan/tests/parser'

@@ -1,0 +1,204 @@
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" Vundle
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+set nocompatible
+filetype off
+set rtp+=~/.vim/bundle/Vundle.vim
+call vundle#begin()
+Plugin 'VundleVim/Vundle.vim'
+
+" Plugins go here
+Plugin 'godlygeek/tabular'
+" IMPORTANT: Install https://laurentrdc.github.io/pandoc-plot/ and setup in vim
+Plugin 'preservim/vim-markdown'
+Plugin 'preservim/tagbar'
+Plugin 'preservim/nerdtree'
+Plugin 'Xuyuanp/nerdtree-git-plugin'
+Plugin 'tiagofumo/vim-nerdtree-syntax-highlight'
+Plugin 'ryanoasis/vim-devicons'
+Plugin 'glts/vim-magnum'
+Plugin 'glts/vim-radical'
+Plugin 'tpope/vim-characterize'
+Plugin 'tpope/vim-commentary'
+Plugin 'tpope/vim-speeddating'
+Plugin 'tpope/vim-repeat'
+Plugin 'tpope/vim-surround'
+Plugin 'ggandor/leap.nvim'
+Plugin 'dahu/vim-fanfingtastic'
+Plugin 'ervandew/supertab'
+Plugin 'SirVer/ultisnips'
+Plugin 'vim-airline/vim-airline' " Need to install powerline-fonts to look nicer
+Plugin 'vim-airline/vim-airline-themes'
+Plugin 'michaeljsmith/vim-indent-object'
+call vundle#end()
+filetype plugin indent on
+" IMPORTANT: Install with nvim +PluginInstall +qall
+
+" Plugins to review for install, in this order
+" https://github.com/ms-jpq/coq_nvim
+" IMPORTANT: Should probably use neovim native LSP support instead
+" --https://github.com/dense-analysis/ale
+" --https://github.com/Shougo/deoplete.nvim may need to remove supertab
+" https://github.com/wellle/context.vim
+" https://github.com/nvim-telescope/telescope.nvim
+" https://github.com/karb94/neoscroll.nvim
+" https://github.com/wfxr/minimap.vim
+" https://github.com/vim-scripts/ReplaceWithRegister
+" https://github.com/kana/vim-textobj-user
+" https://github.com/tpope/vim-sensible
+" https://github.com/easymotion/vim-easymotion
+" https://github.com/mattn/emmet-vim
+" https://github.com/ludovicchabant/vim-gutentags
+" https://github.com/tomtom/tcomment_vim
+" https://github.com/junegunn/vim-easy-align
+" https://github.com/junegunn/vim-peekaboo
+" https://github.com/junegunn/rainbow_parentheses.vim
+" https://github.com/romainl/vim-cool
+
+" Likely won't install these
+" https://github.com/tpope/vim-fugitive
+" https://github.com/tpope/vim-rsi
+" https://github.com/tpope/vim-unimpaired
+" https://github.com/tpope/vim-endwise
+" https://github.com/tpope/vim-abolish
+" https://github.com/rstacruz/vim-closer
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" General
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+set textwidth=80
+set colorcolumn=81
+set tabstop=4
+set shiftwidth=4
+set autoindent
+set expandtab " Have tab use spaces instead
+set so=999
+inoremap <S-Tab> <C-V><Tab>
+syntax on " Syntax highlighting
+set showcmd " Show commands being input in normal mode
+set number " Show line numbers
+set list " Display non-space whitespace + trailing spaces
+set mouse = " Disable mouse
+
+set ignorecase
+set incsearch
+set nospell spelllang=en_gb
+
+set omnifunc=syntaxcomplete#Complete
+
+set encoding=UTF-8
+
+set background=dark
+colorscheme solarized8
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" Fold settings
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+set foldmethod=indent
+set foldlevel=0
+set foldenable
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" Hotkeys
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+let mapleader=" "
+
+" Spelling hotkeys
+nnoremap <leader>sh :noh<cr>
+nnoremap <leader>ss :set spell!<cr>
+
+" Easier yanking/pasting
+nmap <leader>y "+y
+nmap <leader>p "+p
+nmap <leader>Y "*y
+nmap <leader>YY "*yy
+nmap <leader>P "*p
+
+" Open help in new tab
+cnoreabbrev <expr> help getcmdtype() == ":" && getcmdline() == 'help' ?
+    \ 'tab help' : 'help'
+cnoreabbrev <expr> h getcmdtype() == ":" && getcmdline() == 'h' ? 'tab h' : 'h'
+
+" Movement hotkeys
+inoremap <C-h> <Left>
+inoremap <C-j> <Down>
+inoremap <C-k> <Up>
+inoremap <C-l> <Right>
+nnoremap <C-h> h
+nnoremap <C-j> j
+nnoremap <C-k> k
+nnoremap <C-l> l
+
+inoremap <C-w> <C-o>w
+inoremap <C-b> <C-o>b
+
+nnoremap H b
+nnoremap J <C-d>
+nnoremap K <C-u>
+nnoremap L w
+
+" Move between windows
+nmap <leader>h <C-W>h
+nmap <leader>j <C-W>j
+nmap <leader>k <C-W>k
+nmap <leader>l <C-W>l
+
+" Move between tabs
+nmap <leader><tab> :tabn <CR>
+nmap <leader><S-tab> :tabp <CR>
+
+" Bash/Emacs like hotkeys
+inoremap <C-e> <C-o>A
+inoremap <C-a> <C-o>I
+inoremap <C-d> <DEL>
+
+" Open terminal in new window
+map <leader><CR> <Cmd>exec system("xfce4-terminal --hide-menubar") <CR>
+
+" Write file with sudo | FIXME: DOESN'T WORK IN NEOVIM
+" cmap w!! w !sudo tee %
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" Config for vim-markdown
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+let g:vim_markdown_conceal = 2
+let g:vim_markdown_conceal_code_blocks = 0
+let g:vim_markdown_math = 1
+let g:vim_markdown_toml_frontmatter = 1
+let g:vim_markdown_json_frontmatter = 5
+let g:vim_markdown_frontmatter = 1
+let g:vim_markdown_strikethrough = 1
+let g:vim_markdown_autowrite = 1
+let g:vim_markdown_no_extensions_in_markdown = 1
+let g:vim_markdown_edit_url_in = 'tab'
+let g:vim_markdown_follow_anchor = 1
+let g:vim_markdown_emphasis_multiline = 0
+let g:vim_markdown_folding_disabled = 1
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" Config for other plugins
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" NERDTree
+set autochdir
+nmap <tab> :NERDTreeToggle<CR>zz
+let g:NERDTreeBookmarksFile="~/.vim/NERDTreeBookmarks"
+
+" leap
+nmap s <Plug>(leap-anywhere)
+
+" fanfingtastic
+let g:fanfingtastic_ignorecase = 1
+nmap <S-tab> :TagbarToggle<CR><C-w>w
+
+" ultisnips
+let g:UltiSnipsExpandTrigger="<Tab>"
+let g:UltiSnipsJumpForwardTrigger="<Tab>"
+let g:UltiSnipsJumpBackwardTrigger="<S-Tab>"
+" Snippets are in the ~/.vim/snippets/<filetype>.snippets files
+let g:UltiSnipsSnippetDirectories=[$HOME.'/.vim/snippets']
+
+" vim-airlines
+let g:airline_theme='solarized'
+let g:airline#extensions#tabline#enabled = 1
+let g:airline_powerline_fonts = 1
+let g:airline_extensions = []

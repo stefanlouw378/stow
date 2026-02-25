@@ -1,0 +1,84 @@
+# Aliases
+alias tmux-dev='tmux new-session "tmux source-file ~/.tmux/sessions/session1"'
+alias nv='nvim'
+alias snv='sudo nvim'
+alias nxedit='sudo nvim /etc/nixos/configuration.nix'
+alias nb='sudo nixos-rebuild switch'
+alias fuck='sudo !!' # Runs previous command with sudo
+alias clip='xclip -selection clipboard' # <command> | clip allows pasting output
+alias music-shuffle="mpv --shuffle --audio-display=no --loop-playlist "
+
+# Download alaises
+alias yt="yt-dlp -o '%(title)s-%(id)s.%(ext)s' -f bv+ba "
+alias yt-list="yt-dlp -o '%(playlist_index)s. %(title)s.%(ext)s' -f bv+ba "
+alias yt-music="yt-dlp -x --audio-format mp3 -o '%(title)s.%(ext)s' -f ba "
+alias yt-music-list="yt-dlp -x --audio-format mp3 -o '%(title)s.%(ext)s' -f ba "
+
+# Git aliases
+alias gimme='git checkout'
+alias gtop="cd \$(git rev-parse --show-toplevel)"
+
+# File aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias du='du -h'
+alias df='df -h'
+alias cd..='cd ..'
+alias cd~='cd ~'
+
+# Functions
+extract()
+{
+    if [ -f $1 ] ; then
+        case $1 in
+            *.tar.bz2)   tar xvjf $1     ;;
+            *.tar.gz)    tar xvzf $1     ;;
+            *.bz2)       bunzip2 $1      ;;
+            *.rar)       unrar x $1      ;;
+            *.gz)        gunzip $1       ;;
+            *.tar)       tar xvf $1      ;;
+            *.tbz2)      tar xvjf $1     ;;
+            *.tgz)       tar xvzf $1     ;;
+            *.zip)       unzip $1        ;;
+            *.Z)         uncompress $1   ;;
+            *.7z)        7z x $1         ;;
+            *.xz)        unxz $1         ;;
+            *)           echo "'$1' cannot be extracted via >extract<" ;;
+        esac
+    else
+        echo "'$1' is not a valid file"
+    fi
+}
+
+upgrade() {
+    if [[ $(command -v yay) ]]; then
+        yay -Syu --noconfirm
+        yay -Yc --noconfirm
+    elif [[ $(command -v apt) ]]; then
+        sudo apt update
+        sudo apt upgrade -y
+        sudo apt autoremove -y
+    elif [[ $(command -v nixos-rebuild) ]]; then
+        sudo nix-channel --update
+        sudo nixos-rebuild switch --upgrade
+    fi
+    if [[ $(command -v flatpak) ]]; then
+        flatpak update --assumeyes
+        flatpak remove --unused --assumeyes
+    fi
+}
+
+mkcd() {
+    mkdir -p "$@" && cd "$@";
+}
+
+#ASCII art
+alias shrug="echo '¯\_(ツ)_/¯'"
+
+sleeping-cat() {
+    echo "      |\\      _,,,---,,_"
+    echo "ZZZzz /,\`.-'\`'    -.  ;-;;,_"
+    echo "     |,4-  ) )-,_. ,\\ (  \`'-'"
+    echo "    '---''(_/--'  \`-'\\_)"
+}

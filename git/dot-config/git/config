@@ -1,0 +1,16 @@
+[user]
+    email = stefanlouw16@proton.me
+    name = Stefan Louw
+[http]
+    version = HTTP/2
+    postBuffer = 157286400
+[core]
+    excludesFile = ~/.gitignore
+[pull]
+    rebase = false
+[color]
+    ui = auto
+[alias]
+    graph = log --all --decorate --oneline --graph --abbrev-commit
+[init]
+    defaultBranch = master

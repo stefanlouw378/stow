@@ -1,0 +1,5 @@
+from: commonmark_x
+toc: true
+variables:
+  colorlinks: true
+  linkcolor: blue
